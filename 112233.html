@@ -167,8 +167,6 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border
 #billingExtra{display:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero{flex-direction:column;margin:12px}.hero-right{height:220px}.reviews-grid{grid-template-columns:1fr}footer{grid-template-columns:1fr}.nav{display:none}.hero-left{padding:24px 18px}.hero-left h1{font-size:32px}.detail{flex-direction:column;padding:16px}.main-img{height:320px}.card img{height:180px}.card-body{padding:10px}.info h1{font-size:26px}.arrivals-head h2{font-size:22px}.wrap{padding:10px 12px 30px}.reviews{margin:0 12px 24px}}
 @media(max-width:480px){.logo{font-size:22px}.grid{gap:10px}.card img{height:165px}.card-body h3{font-size:14px}.price{font-size:16px}.add,.buy{font-size:12px;padding:10px 4px}}
-
-/* ===== ADMIN PANEL (new) ===== */
 #adminPage{display:none;padding:16px 16px 50px;max-width:900px;margin:auto;width:100%}
 .admin-back{padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;margin-bottom:15px}
 .admin-card{background:#fff;padding:24px;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,.05);margin-bottom:16px}
@@ -230,223 +228,64 @@ input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border
 .empty-note{color:#888;font-size:14px;padding:16px 0;text-align:center}
 .danger-zone{border:1px solid #f3c4c4;background:#fff6f6}
 .danger-zone .admin-ghost{color:#c62828;border-color:#f3c4c4}
+/* NEW MULTI PHOTO */
+.multi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.multi-item{position:relative;border-radius:12px;overflow:hidden;border:2px solid #eee;background:#fff}
+.multi-item.main{border-color:#b88a2a}
+.multi-item img{width:100%;height:110px;object-fit:cover;display:block}
+.multi-item .m-tag{position:absolute;top:6px;left:6px;background:#b88a2a;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+.multi-item .m-del{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:none;background:#fff;color:#c62828;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.multi-item .m-make{width:100%;border:none;background:#111;color:#fff;font-size:11px;font-weight:700;padding:7px 0;cursor:pointer}
+.multi-item .m-make.done{background:#2e7d32}
 @media(max-width:700px){.stat-grid{grid-template-columns:repeat(2,1fr)}.admin-row{flex-direction:column;gap:0}.admin-card{padding:18px}.admin-head h2{font-size:24px}.ap-item{flex-wrap:wrap}.ap-btns{width:100%}.ap-btns button{flex:1}}
 </style>
 </head>
 <body>
 <div class="topbar">Delivery Time: 7 to 10 Working Days | Cash on Delivery Available</div>
-<header>
-<div class="astore-bar">
-<div class="bar-left">
-<button class="icon-btn" onclick="openMenu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<button class="icon-btn" onclick="openSearchPanel()" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-</div>
-<div class="logo" onclick="goHome()">BOGANZA<i>.</i><span class="dot">.</span></div>
-<div class="bar-right">
-<button class="icon-btn" onclick="openProfile()" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
-<button class="icon-btn" style="position:relative" onclick="toggleCart(true)" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cartBadge" id="cartCount">0</span></button>
-</div>
-</div>
-<div class="search-pill" id="searchPill"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="searchInput" placeholder="Search for bags..." oninput="render()"><button onclick="render()">Search</button></div>
-<div class="nav"><span onclick="goHome()">Home</span><span onclick="goHome()">All Bags</span><span onclick="filterCat('Handbag')">Handbags</span><span onclick="filterCat('Tote')">Totes</span></div>
-</header>
+<header><div class="astore-bar"><div class="bar-left"><button class="icon-btn" onclick="openMenu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="icon-btn" onclick="openSearchPanel()" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div><div class="logo" onclick="goHome()">BOGANZA<i>.</i><span class="dot">.</span></div><div class="bar-right"><button class="icon-btn" onclick="openProfile()" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><button class="icon-btn" style="position:relative" onclick="toggleCart(true)" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cartBadge" id="cartCount">0</span></button></div></div><div class="search-pill" id="searchPill"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="searchInput" placeholder="Search for bags..." oninput="render()"><button onclick="render()">Search</button></div><div class="nav"><span onclick="goHome()">Home</span><span onclick="goHome()">All Bags</span><span onclick="filterCat('Handbag')">Handbags</span><span onclick="filterCat('Tote')">Totes</span></div></header>
 <div id="menuOverlay" onclick="closeMenu()"></div>
 <div id="menuDrawer"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Menu</h3><span style="cursor:pointer;font-size:22px" onclick="closeMenu()">✕</span></div><div class="menu-item" onclick="closeMenu();goHome()">HOME</div><div class="menu-item" onclick="closeMenu();filterCat('All',null)">NEW ARRIVALS</div><div class="menu-item" onclick="closeMenu();filterCat('Sale',null)">DEALS</div><div class="menu-item" onclick="closeMenu();filterCat('All',null)">BAGS <span>→</span></div><div class="menu-item" onclick="closeMenu();showPolicy()">CONTACT US</div><div class="menu-item" onclick="closeMenu();showBlogs()">BLOGS</div><div class="menu-item" onclick="closeMenu();openAdmin()">ADMIN <span>→</span></div></div>
 <div id="profileOverlay" onclick="closeProfile()"></div>
 <div id="profilePanel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Sign in or create account</b><span style="cursor:pointer;font-size:22px" onclick="closeProfile()">✕</span></div><button class="shop-btn" style="margin-top:16px">Sign in with shop</button><div class="or-line">OR</div><div class="email-row"><input id="profileEmail" placeholder="Email"><button onclick="closeProfile()">→</button></div><div class="profile-two"><button>📦 Orders</button><button>👤 Profile</button></div></div>
 <div id="searchOverlay" onclick="closeSearchPanel()"></div>
 <div id="searchPanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b>Search</b><span style="cursor:pointer;font-size:22px" onclick="closeSearchPanel()">✕</span></div><div class="search-big"><input id="searchPanelInput" placeholder="Search" oninput="renderSearchPanel()"><span>🔍</span></div><div class="search-results" id="searchResults"></div></div>
-<div id="mainPage">
-<div class="hero"><div class="hero-left"><small>NEW COLLECTION 2026</small><h1>Carry Elegance.<br>Own Every Moment.</h1><p>Premium handbags crafted for Pakistani women. Elegant, durable & affordable. Trusted by 5000+ happy customers.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop All Bags →</button><button class="outline" onclick="filterCat('Sale')">Shop Sale - Up to 30% Off</button><p style="margin-top:18px;font-size:13px">⭐ 4.9/5 Rating &nbsp; | &nbsp; 🚚 Fast Delivery &nbsp; | &nbsp; ↩ 7-Day Exchange</p></div><div class="hero-right"></div></div>
-<div class="wrap" id="shop">
-<div class="arrivals-head"><h2>Our New Arrivals</h2><span class="viewAll" onclick="filterCat('All',null)">View All →</span></div>
-<div class="filters" id="filters"><button class="active" onclick="filterCat('All',this)">All</button><button onclick="filterCat('Tote',this)">Tote Bags</button><button onclick="filterCat('Crossbody',this)">Crossbody</button><button onclick="filterCat('Handbag',this)">Handbags</button><button onclick="filterCat('Clutch',this)">Clutch</button><button onclick="filterCat('Sale',this)">🔥 Sale</button></div>
-<div class="grid" id="grid"></div>
-</div>
-<div class="reviews"><h2>What Our Customers Say ❤️</h2><div class="reviews-grid"><div>⭐⭐⭐⭐⭐<br><b>Ayesha K. - Lahore</b><br>"Bag quality is amazing, bilkul picture jaisa aaya. Delivery bhi fast thi."</div><div>⭐⭐⭐⭐⭐<br><b>Mahnoor S. - Karachi</b><br>"I ordered tote bag, boht premium lagta hai. Highly recommended!"</div><div>⭐⭐⭐⭐⭐<br><b>Fatima R. - Islamabad</b><br>"Second time order kiya hai. BOGANZA is now my favourite brand."</div></div></div>
-</div>
-<div id="productPage">
-<button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;margin-bottom:15px">← Back to All Bags</button>
-<div class="detail"><div class="gallery"><img id="mainImg" class="main-img"><div class="gallery-nav"><button onclick="prevImg()">‹</button><b id="photoCounter">1 / 5</b><button onclick="nextImg()">›</button></div><div class="thumbs" id="thumbs"></div></div>
-<div class="info"><span class="badge" id="pBadge">BEST SELLER</span><div class="brand-small">Boganza.pk</div><h1 id="pName"></h1><div class="stars"><span>★★★★★</span> 5.0 (104 reviews) | 500+ Sold</div><div class="price"><span id="pPrice"></span> <s id="pOld"></s> <span class="save" id="pSave"></span></div><p class="desc" id="pDesc"></p><div class="opt-label">Color: <span id="colorName">Black</span></div><div class="colors" id="colorBox"></div><div class="opt-label">Quantity:</div><div class="qty-box"><button onclick="changeDetailQty(-1)">-</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div><p class="stock">● In Stock - Ready to Ship</p><div class="buy-row"><button class="btn-add" onclick="addFromDetail()">Add to cart</button><button class="btn-buy" onclick="buyNow()">Buy it now</button></div><button class="btn-wa" onclick="orderWhatsAppSingle()">Order on WhatsApp</button></div></div>
-<div class="related"><h2>You May Also Like ❤️</h2><p style="color:#666;margin-bottom:15px">Customers ne ye bhi pasand kiye</p><div class="grid" id="relatedGrid"></div></div>
-<div style="background:#fff;padding:20px;border-radius:16px;margin-top:25px"><h3>Customer Reviews</h3><p style="margin-top:12px;line-height:1.8;font-size:14px">⭐⭐⭐⭐⭐ <b>Ayesha - Lahore</b><br>"Boht pyara bag hai, quality 10/10, picture se bhi zyada acha laga."<br><br>⭐⭐⭐⭐⭐ <b>Sana - Karachi</b><br>"Delivery 2 din me aa gayi, packing bhi premium thi."</p></div>
-</div>
+<div id="mainPage"><div class="hero"><div class="hero-left"><small>NEW COLLECTION 2026</small><h1>Carry Elegance.<br>Own Every Moment.</h1><p>Premium handbags crafted for Pakistani women. Elegant, durable & affordable. Trusted by 5000+ happy customers.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop All Bags →</button><button class="outline" onclick="filterCat('Sale')">Shop Sale - Up to 30% Off</button><p style="margin-top:18px;font-size:13px">⭐ 4.9/5 Rating &nbsp; | &nbsp; 🚚 Fast Delivery &nbsp; | &nbsp; ↩ 7-Day Exchange</p></div><div class="hero-right"></div></div><div class="wrap" id="shop"><div class="arrivals-head"><h2>Our New Arrivals</h2><span class="viewAll" onclick="filterCat('All',null)">View All →</span></div><div class="filters" id="filters"><button class="active" onclick="filterCat('All',this)">All</button><button onclick="filterCat('Tote',this)">Tote Bags</button><button onclick="filterCat('Crossbody',this)">Crossbody</button><button onclick="filterCat('Handbag',this)">Handbags</button><button onclick="filterCat('Clutch',this)">Clutch</button><button onclick="filterCat('Sale',this)">🔥 Sale</button></div><div class="grid" id="grid"></div></div><div class="reviews"><h2>What Our Customers Say ❤️</h2><div class="reviews-grid"><div>⭐⭐⭐⭐⭐<br><b>Ayesha K. - Lahore</b><br>"Bag quality is amazing, bilkul picture jaisa aaya. Delivery bhi fast thi."</div><div>⭐⭐⭐⭐⭐<br><b>Mahnoor S. - Karachi</b><br>"I ordered tote bag, boht premium lagta hai. Highly recommended!"</div><div>⭐⭐⭐⭐⭐<br><b>Fatima R. - Islamabad</b><br>"Second time order kiya hai. BOGANZA is now my favourite brand."</div></div></div></div>
+<div id="productPage"><button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;margin-bottom:15px">← Back to All Bags</button><div class="detail"><div class="gallery"><img id="mainImg" class="main-img"><div class="gallery-nav"><button onclick="prevImg()">‹</button><b id="photoCounter">1 / 5</b><button onclick="nextImg()">›</button></div><div class="thumbs" id="thumbs"></div></div><div class="info"><span class="badge" id="pBadge">BEST SELLER</span><div class="brand-small">Boganza.pk</div><h1 id="pName"></h1><div class="stars"><span>★★★★★</span> 5.0 (104 reviews) | 500+ Sold</div><div class="price"><span id="pPrice"></span> <s id="pOld"></s> <span class="save" id="pSave"></span></div><p class="desc" id="pDesc"></p><div class="opt-label">Color: <span id="colorName">Black</span></div><div class="colors" id="colorBox"></div><div class="opt-label">Quantity:</div><div class="qty-box"><button onclick="changeDetailQty(-1)">-</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div><p class="stock">● In Stock - Ready to Ship</p><div class="buy-row"><button class="btn-add" onclick="addFromDetail()">Add to cart</button><button class="btn-buy" onclick="buyNow()">Buy it now</button></div><button class="btn-wa" onclick="orderWhatsAppSingle()">Order on WhatsApp</button></div></div><div class="related"><h2>You May Also Like ❤️</h2><p style="color:#666;margin-bottom:15px">Customers ne ye bhi pasand kiye</p><div class="grid" id="relatedGrid"></div></div><div style="background:#fff;padding:20px;border-radius:16px;margin-top:25px"><h3>Customer Reviews</h3><p style="margin-top:12px;line-height:1.8;font-size:14px">⭐⭐⭐⭐⭐ <b>Ayesha - Lahore</b><br>"Boht pyara bag hai, quality 10/10, picture se bhi zyada acha laga."<br><br>⭐⭐⭐⭐⭐ <b>Sana - Karachi</b><br>"Delivery 2 din me aa gayi, packing bhi premium thi."</p></div></div>
 <footer id="mainFooter"><div><h2 style="font-family:'Playfair Display',serif">BOGANZA.</h2><p style="color:#ccc;margin-top:10px;line-height:1.6">Premium bags for modern Pakistani women. Elegance in every stitch.</p><p style="margin-top:12px">📱 WhatsApp: 03350854912<br>📧 hello@boganza.pk</p></div><div><b>Quick Links</b><a onclick="goHome()">Home</a><a onclick="filterCat('All',null)">All Bags</a><a onclick="trackOrder()">Track Order</a><a onclick="showPolicy()">Exchange Policy</a></div><div><b>Categories</b><a onclick="filterCat('Tote',null)">Tote Bags</a><a onclick="filterCat('Crossbody',null)">Crossbody</a><a onclick="filterCat('Handbag',null)">Handbags</a><a onclick="filterCat('Clutch',null)">Clutches</a></div></footer>
-<div id="blogsPage" style="display:none;padding:30px 16px;max-width:700px;margin:auto">
-<button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer">← Back to Shop</button>
-<h2 style="font-family:'Playfair Display',serif;font-size:32px;margin-top:15px">BOGANZA Blogs 📝</h2>
-<p style="color:#666;margin:8px 0">Fashion tips, bag care aur style ideas - sab kuch yahan!</p>
-<div style="display:grid;gap:16px;margin-top:16px">
-<div class="blog-card" onclick="filterCat('Tote',null)"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"><div><b>5 Bags Har Larki Ke Paas Hone Chahiye</b><p style="color:#666;font-size:14px;margin-top:6px">Tote, Crossbody, Clutch, Handbag aur Backpack - har occasion ke liye ek perfect bag. Dekho kaunsa aapke liye best hai!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Tote Bags</span></div></div>
-<div class="blog-card" onclick="filterCat('Sale',null)"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800"><div><b>Sale Me Kya Lena Chahiye?</b><p style="color:#666;font-size:14px;margin-top:6px">Sale me best deal - Tote Bags pe up to 30% off. Stock limited hai, jaldi karo!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Sale</span></div></div>
-<div class="blog-card" onclick="goHome()"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"><div><b>Bag Ko Saaf Kaise Rakhen? 3 Easy Tips</b><p style="color:#666;font-size:14px;margin-top:6px">1. Narm kapre se saaf karen 2. Dhoop me na rakhen 3. Dust bag me rakhen. Bag saalon tak naya lagega!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Now</span></div></div>
-</div>
-<button class="bigBtn" style="margin-top:20px" onclick="goHome()">Shop Now →</button>
-</div>
+<div id="blogsPage" style="display:none;padding:30px 16px;max-width:700px;margin:auto"><button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer">← Back to Shop</button><h2 style="font-family:'Playfair Display',serif;font-size:32px;margin-top:15px">BOGANZA Blogs 📝</h2><p style="color:#666;margin:8px 0">Fashion tips, bag care aur style ideas - sab kuch yahan!</p><div style="display:grid;gap:16px;margin-top:16px"><div class="blog-card" onclick="filterCat('Tote',null)"><img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"><div><b>5 Bags Har Larki Ke Paas Hone Chahiye</b><p style="color:#666;font-size:14px;margin-top:6px">Tote, Crossbody, Clutch, Handbag aur Backpack - har occasion ke liye ek perfect bag. Dekho kaunsa aapke liye best hai!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Tote Bags</span></div></div><div class="blog-card" onclick="filterCat('Sale',null)"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800"><div><b>Sale Me Kya Lena Chahiye?</b><p style="color:#666;font-size:14px;margin-top:6px">Sale me best deal - Tote Bags pe up to 30% off. Stock limited hai, jaldi karo!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Sale</span></div></div><div class="blog-card" onclick="goHome()"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800"><div><b>Bag Ko Saaf Kaise Rakhen? 3 Easy Tips</b><p style="color:#666;font-size:14px;margin-top:6px">1. Narm kapre se saaf karen 2. Dhoop me na rakhen 3. Dust bag me rakhen. Bag saalon tak naya lagega!</p><span style="color:#b88a2a;font-weight:700;font-size:13px">Read More → Shop Now</span></div></div></div><button class="bigBtn" style="margin-top:20px" onclick="goHome()">Shop Now →</button></div>
 <div id="trackPage" style="display:none;padding:30px 16px;max-width:600px;margin:auto;text-align:center"><button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;float:left">← Back</button><br><br><h1 style="font-size:50px">📦</h1><h2 style="font-family:'Playfair Display',serif;font-size:30px">Track Your Order</h2><p style="color:#666;margin:10px 0">Apna Order ID likhen jo aapko order ke baad mila tha</p><input id="trackInput" placeholder="Misal: BG-1985" style="text-align:center;font-size:18px;font-weight:700;text-transform:uppercase"><button class="bigBtn" onclick="doTrack()">Track Order →</button><div id="trackResult" style="margin-top:20px"></div><p style="margin-top:15px;font-size:13px;color:#888">Order ID nahi mil raha? WhatsApp karein: <b>03350854912</b></p></div>
 <div id="policyPage" style="display:none;padding:30px 16px;max-width:700px;margin:auto"><button onclick="goHome()" style="padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer">← Back to Shop</button><h2 style="font-family:'Playfair Display',serif;font-size:32px;margin-top:15px">↩ Exchange & Return Policy</h2><p style="color:#666;margin:8px 0">Hum chahte hain aap apni shopping se 100% khush hon.</p><div style="background:#fff;padding:20px;border-radius:16px;margin-top:15px;line-height:2"><b>✔ 7-Day Easy Exchange</b><br>Delivery ke 7 din ke andar aap bag exchange kar sakte hain.<br><br><b>✔ Shart Kya Hai?</b><br>1. Bag bilkul naya ho, use na hua ho<br>2. Tag aur packing saath ho<br>3. Bag ko koi nuksan na pahuncha ho<br><br><b>✔ Exchange Kaise Hoga?</b><br>1. WhatsApp pe humein message karein: <b>03350854912</b><br>2. Apna Order ID aur bag ki photo bhejein<br>3. Hum aapko naya bag bhej denge<br><br><b>✔ Delivery Charges</b><br>Exchange ke liye delivery charges customer dega.<br><br><b>✔ Kya Return Hota Hai?</b><br>Agar bag me koi manufacturing fault ho to full return / refund hoga.</div><button class="bigBtn" style="margin-top:15px" onclick="window.open('https://wa.me/923350854912?text=Hello BOGANZA! Mujhe Exchange karna hai','_blank')">Exchange Ke Liye WhatsApp Karein 📱</button></div>
 
-<!-- ===== ADMIN PANEL (new) ===== -->
-<div id="adminPage">
-<button class="admin-back" onclick="goHome()">← Back to Shop</button>
+<!-- ADMIN -->
+<div id="adminPage"><button class="admin-back" onclick="goHome()">← Back to Shop</button>
+<div class="admin-card admin-login" id="adminLoginBox"><h2>Admin Login</h2><p class="admin-sub">Sign in with your admin email and password.</p><label class="admin-label">Email</label><input type="email" id="adminEmail" placeholder="admin@boganza.pk" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('adminPass').focus()"><label class="admin-label">Password</label><input type="password" id="adminPass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()"><p class="admin-msg" id="adminLoginMsg"></p><button class="bigBtn" onclick="doAdminLogin()">Login →</button></div>
+<div id="adminDash" style="display:none"><div class="admin-head"><h2>Admin Panel</h2><button class="admin-logout" onclick="doAdminLogout()">Logout</button></div><div class="admin-tabs" id="adminTabs"><button data-tab="dashboard" onclick="adminTab('dashboard')">Dashboard</button><button data-tab="add" onclick="adminTab('add')">Add Product</button><button data-tab="products" onclick="adminTab('products')">All Products</button><button data-tab="orders" onclick="adminTab('orders')">Orders</button><button data-tab="settings" onclick="adminTab('settings')">Settings</button></div>
+<div class="admin-sec" id="sec-dashboard"><div class="stat-grid" id="statGrid"></div><div class="admin-card"><h3>Recent Orders</h3><div id="recentOrders"></div><div class="quick-row"><button class="dark" onclick="adminTab('add')">+ Add Product</button><button onclick="adminTab('orders')">View All Orders</button><button onclick="adminTab('products')">Manage Products</button></div></div></div>
+<div class="admin-sec" id="sec-add" style="display:none"><div class="admin-card"><h2 id="formTitle">Add Product</h2><p class="admin-sub" id="formSub">Fill in the details and upload photos. First photo = Main photo.</p>
 
-<!-- Admin Login -->
-<div class="admin-card admin-login" id="adminLoginBox">
-<h2>Admin Login</h2>
-<p class="admin-sub">Sign in with your admin email and password.</p>
-<label class="admin-label">Email</label>
-<input type="email" id="adminEmail" placeholder="admin@boganza.pk" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('adminPass').focus()">
-<label class="admin-label">Password</label>
-<input type="password" id="adminPass" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAdminLogin()">
-<p class="admin-msg" id="adminLoginMsg"></p>
-<button class="bigBtn" onclick="doAdminLogin()">Login →</button>
-</div>
+<!-- *** NEW: MULTI PHOTO PANEL *** -->
+<label class="admin-label">Product Photos * (Max 5) - Pehli photo Main hogi</label>
+<input type="file" id="adminPhotoInput" accept="image/*" multiple style="display:none" onchange="onPhotosSelected(event)">
+<button type="button" class="upload-btn" onclick="chooseProductPhoto()">📸 Upload Photos (1 se 5 tak select karo)</button>
+<p class="preview-note" id="photoCountLabel">0 / 5 photos selected</p>
+<div id="photoPreviewWrap" style="display:none"><div class="multi-grid" id="multiGrid"></div><p class="preview-note">Preview - photo save nahi hogi jab tak Save button na dabao. ❌ se delete, "Make Main" se pehli photo badlo.</p><div class="preview-actions"><button type="button" onclick="chooseProductPhoto()">+ Add More Photos</button><button type="button" onclick="removeAllPhotos()">Remove All</button></div></div>
 
-<!-- Admin Dashboard -->
-<div id="adminDash" style="display:none">
-<div class="admin-head"><h2>Admin Panel</h2><button class="admin-logout" onclick="doAdminLogout()">Logout</button></div>
-<div class="admin-tabs" id="adminTabs">
-<button data-tab="dashboard" onclick="adminTab('dashboard')">Dashboard</button>
-<button data-tab="add" onclick="adminTab('add')">Add Product</button>
-<button data-tab="products" onclick="adminTab('products')">All Products</button>
-<button data-tab="orders" onclick="adminTab('orders')">Orders</button>
-<button data-tab="settings" onclick="adminTab('settings')">Settings</button>
-</div>
+<label class="admin-label">Product Name *</label><input id="apName" placeholder="e.g. Classic Tote Bag">
+<div class="admin-row"><div><label class="admin-label">Price (Rs.) *</label><input id="apPrice" type="number" inputmode="numeric" min="1" placeholder="2999"></div><div><label class="admin-label">Old Price (Rs.)</label><input id="apOld" type="number" inputmode="numeric" min="1" placeholder="Blank = auto (+30%)"></div></div>
+<div class="admin-row"><div><label class="admin-label">Category *</label><select id="apCat"><option value="Tote">Tote</option><option value="Crossbody">Crossbody</option><option value="Handbag">Handbag</option><option value="Clutch">Clutch</option></select></div><div><label class="admin-label">Colors</label><input id="apColors" placeholder="Black, Brown, Beige"></div></div>
+<label class="admin-label">Description *</label><textarea id="apDesc" placeholder="Short description of the bag"></textarea>
+<p class="admin-msg" id="adminSaveMsg"></p><button class="bigBtn admin-save" id="saveBtn" onclick="saveProduct()">Save Product</button><button class="admin-ghost" id="cancelEditBtn" style="display:none" onclick="resetProductForm()">Cancel Edit</button></div></div>
+<div class="admin-sec" id="sec-products" style="display:none"><div class="admin-card"><h2>All Products</h2><p class="admin-msg ok" id="prodMsg"></p><div id="adminProductList"></div></div></div>
+<div class="admin-sec" id="sec-orders" style="display:none"><div class="admin-card"><h2>Orders</h2><p class="admin-sub">Orders placed on this website. Update the status as you process them.</p><div id="adminOrderList"></div></div></div>
+<div class="admin-sec" id="sec-settings" style="display:none"><div class="admin-card"><h3>Admin Login Details</h3><p class="admin-sub">Change the email and password used to sign in to this panel.</p><label class="admin-label">Current Password *</label><input type="password" id="setCurPass" placeholder="Current password" autocomplete="current-password"><label class="admin-label">New Email</label><input type="email" id="setEmail" placeholder="admin@boganza.pk" autocomplete="off"><label class="admin-label">New Password (leave blank to keep current)</label><input type="password" id="setNewPass" placeholder="At least 6 characters" autocomplete="new-password"><p class="admin-msg" id="setMsg"></p><button class="bigBtn" onclick="saveSettings()">Save Settings</button></div><div class="admin-card danger-zone"><h3>Reset Products</h3><p class="admin-sub">Remove all products you added or edited and bring back the original product list.</p><button class="admin-ghost" onclick="resetProductsToDefault()">Reset to Default Products</button></div></div>
+</div></div>
 
-<!-- Dashboard -->
-<div class="admin-sec" id="sec-dashboard">
-<div class="stat-grid" id="statGrid"></div>
-<div class="admin-card">
-<h3>Recent Orders</h3>
-<div id="recentOrders"></div>
-<div class="quick-row"><button class="dark" onclick="adminTab('add')">+ Add Product</button><button onclick="adminTab('orders')">View All Orders</button><button onclick="adminTab('products')">Manage Products</button></div>
-</div>
-</div>
-
-<!-- Add / Edit Product -->
-<div class="admin-sec" id="sec-add" style="display:none">
-<div class="admin-card">
-<h2 id="formTitle">Add Product</h2>
-<p class="admin-sub" id="formSub">Fill in the details and upload a photo. The product appears in New Arrivals right away.</p>
-
-<label class="admin-label">Product Photo *</label>
-<input type="file" id="adminPhotoInput" accept="image/*" style="display:none" onchange="onPhotoSelected(event)">
-<button type="button" class="upload-btn" onclick="chooseProductPhoto()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Upload Product Photo</button>
-<div id="photoPreviewWrap">
-<img id="photoPreview" alt="Product photo preview">
-<p class="preview-note">Preview - the photo is not saved until you tap the Save button below.</p>
-<div class="preview-actions"><button type="button" onclick="chooseProductPhoto()">Change Photo</button><button type="button" onclick="removeProductPhoto()">Remove</button></div>
-</div>
-
-<label class="admin-label">Product Name *</label>
-<input id="apName" placeholder="e.g. Classic Tote Bag">
-
-<div class="admin-row">
-<div><label class="admin-label">Price (Rs.) *</label><input id="apPrice" type="number" inputmode="numeric" min="1" placeholder="2999"></div>
-<div><label class="admin-label">Old Price (Rs.)</label><input id="apOld" type="number" inputmode="numeric" min="1" placeholder="Blank = auto (+30%)"></div>
-</div>
-
-<div class="admin-row">
-<div><label class="admin-label">Category *</label>
-<select id="apCat"><option value="Tote">Tote</option><option value="Crossbody">Crossbody</option><option value="Handbag">Handbag</option><option value="Clutch">Clutch</option></select></div>
-<div><label class="admin-label">Colors</label><input id="apColors" placeholder="Black, Brown, Beige"></div>
-</div>
-
-<label class="admin-label">Description *</label>
-<textarea id="apDesc" placeholder="Short description of the bag"></textarea>
-
-<p class="admin-msg" id="adminSaveMsg"></p>
-<button class="bigBtn admin-save" id="saveBtn" onclick="saveProduct()">Save Product</button>
-<button class="admin-ghost" id="cancelEditBtn" style="display:none" onclick="resetProductForm()">Cancel Edit</button>
-</div>
-</div>
-
-<!-- All Products -->
-<div class="admin-sec" id="sec-products" style="display:none">
-<div class="admin-card">
-<h2>All Products</h2>
-<p class="admin-msg ok" id="prodMsg"></p>
-<div id="adminProductList"></div>
-</div>
-</div>
-
-<!-- Orders -->
-<div class="admin-sec" id="sec-orders" style="display:none">
-<div class="admin-card">
-<h2>Orders</h2>
-<p class="admin-sub">Orders placed on this website. Update the status as you process them.</p>
-<div id="adminOrderList"></div>
-</div>
-</div>
-
-<!-- Settings -->
-<div class="admin-sec" id="sec-settings" style="display:none">
-<div class="admin-card">
-<h3>Admin Login Details</h3>
-<p class="admin-sub">Change the email and password used to sign in to this panel.</p>
-<label class="admin-label">Current Password *</label>
-<input type="password" id="setCurPass" placeholder="Current password" autocomplete="current-password">
-<label class="admin-label">New Email</label>
-<input type="email" id="setEmail" placeholder="admin@boganza.pk" autocomplete="off">
-<label class="admin-label">New Password (leave blank to keep current)</label>
-<input type="password" id="setNewPass" placeholder="At least 6 characters" autocomplete="new-password">
-<p class="admin-msg" id="setMsg"></p>
-<button class="bigBtn" onclick="saveSettings()">Save Settings</button>
-</div>
-<div class="admin-card danger-zone">
-<h3>Reset Products</h3>
-<p class="admin-sub">Remove all products you added or edited and bring back the original product list.</p>
-<button class="admin-ghost" onclick="resetProductsToDefault()">Reset to Default Products</button>
-</div>
-</div>
-
-</div>
-</div>
-
-<div id="cartPage">
-<div class="drawer-top"><h2>Your cart</h2><span style="cursor:pointer;font-size:22px" onclick="toggleCart(false)">✕</span></div>
-<div style="text-align:right;margin-top:4px"><span class="continue-shop" onclick="toggleCart(false);goHome()">Continue shopping</span></div>
-<div class="cart-head"><span>PRODUCT</span><span>TOTAL</span></div>
-<div id="cartItems"></div>
-<div class="cart-total-row"><span>Estimated total</span><b id="cartTotal">Rs. 0</b></div>
-<p class="tax-note">Taxes, discounts and shipping calculated at checkout.</p>
-<button class="bigBtn" onclick="openCheckout()">Check out</button>
-</div>
+<div id="cartPage"><div class="drawer-top"><h2>Your cart</h2><span style="cursor:pointer;font-size:22px" onclick="toggleCart(false)">✕</span></div><div style="text-align:right;margin-top:4px"><span class="continue-shop" onclick="toggleCart(false);goHome()">Continue shopping</span></div><div class="cart-head"><span>PRODUCT</span><span>TOTAL</span></div><div id="cartItems"></div><div class="cart-total-row"><span>Estimated total</span><b id="cartTotal">Rs. 0</b></div><p class="tax-note">Taxes, discounts and shipping calculated at checkout.</p><button class="bigBtn" onclick="openCheckout()">Check out</button></div>
 <div id="checkoutOverlay" onclick="closeCheckout()"></div>
-<div id="checkoutDrawer">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="checkout-logo">B<span>.</span></div><button class="bag-head" onclick="closeCheckout();toggleCart(true)">🛍️<span id="checkoutBagCount">0</span></button><span style="cursor:pointer;font-size:22px" onclick="closeCheckout()">✕</span></div>
-<div class="order-summary-head" onclick="toggleSummary()"><span>Order summary ∨</span><b id="checkoutTotalTop">Rs. 0</b></div>
-<div id="summary"></div>
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Contact <span style="float:right;font-size:13px;font-family:'Inter';font-weight:400;color:#666;cursor:pointer" onclick="openProfile()">Sign in</span></h3>
-<input id="cEmail" placeholder="Email">
-<input id="cPhone" placeholder="Phone / WhatsApp Number *" oninput="saveInfo()">
-<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" id="saveInfoCheck" checked style="width:18px;height:18px;accent-color:#5a31f4" onchange="saveInfo()"> Save this information for next time</label>
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Delivery</h3>
-<input value="Pakistan" readonly>
-<input id="cName" placeholder="First name *" oninput="saveInfo()">
-<input id="cName2" placeholder="Last name">
-<input id="cCity" placeholder="City *" oninput="saveInfo()">
-<input id="cArea" placeholder="Area *" oninput="saveInfo()">
-<textarea id="cAddress" placeholder="Complete Address *" oninput="saveInfo()"></textarea>
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Shipping method</h3>
-<div class="ship-box active" id="shipStandard" onclick="selectShip(249,this)"><span><b>Standard</b><br><small style="color:#888">3-5 working days</small></span><b>Rs 249.00</b></div>
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Payment</h3>
-<p style="font-size:12px;color:#888;margin-bottom:8px">All transactions are secure and encrypted.</p>
-<div class="pay active" onclick="selectPay(this,'Cash on Delivery')"><span><b>Cash on Delivery (COD)</b><div style="font-size:12px;color:#666">Pay on delivery</div></span><span class="tick">✓</span></div>
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Billing address</h3>
-<div class="pay active" onclick="selectBilling('same',this)"><span>Same as shipping address</span><span class="tick">✓</span></div>
-<div class="pay" onclick="selectBilling('different',this)"><span>Use a different billing address</span><span class="tick"></span></div>
-<div id="billingExtra"><input placeholder="Billing Full Name"><input placeholder="Billing Address"><input placeholder="Billing City"></div>
-<div style="display:flex;gap:8px;margin-top:12px"><input id="discountCode" placeholder="Add discount - Try BOGANZA10" style="margin:0"><button onclick="applyDiscount()" style="padding:12px 16px;border:1px solid #ddd;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">Apply</button></div>
-<p id="discountMsg" style="font-size:13px;color:green;margin-top:6px"></p>
-<div style="display:flex;align-items:center;gap:10px;margin:18px 0;padding:14px;background:#f8f8f8;border-radius:12px"><img id="totalImg" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200" style="width:44px;height:44px;object-fit:cover;border-radius:8px"><div style="flex:1"><b>Total</b><br><small id="totalItems" style="color:#888">0 items</small></div><b id="checkoutFinalTotal">PKR Rs 0.00</b></div>
-<button class="complete-btn" onclick="placeOrder()">Complete order →</button>
-<button class="waBtn" onclick="orderWhatsApp()">Order on WhatsApp 📱</button>
-<button onclick="closeCheckout()" style="width:100%;margin-top:10px;padding:12px;border:none;background:#eee;border-radius:12px;cursor:pointer">← Back to Shop</button>
-</div>
+<div id="checkoutDrawer"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="checkout-logo">B<span>.</span></div><button class="bag-head" onclick="closeCheckout();toggleCart(true)">🛍️<span id="checkoutBagCount">0</span></button><span style="cursor:pointer;font-size:22px" onclick="closeCheckout()">✕</span></div><div class="order-summary-head" onclick="toggleSummary()"><span>Order summary ∨</span><b id="checkoutTotalTop">Rs. 0</b></div><div id="summary"></div><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Contact <span style="float:right;font-size:13px;font-family:'Inter';font-weight:400;color:#666;cursor:pointer" onclick="openProfile()">Sign in</span></h3><input id="cEmail" placeholder="Email"><input id="cPhone" placeholder="Phone / WhatsApp Number *" oninput="saveInfo()"><label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" id="saveInfoCheck" checked style="width:18px;height:18px;accent-color:#5a31f4" onchange="saveInfo()"> Save this information for next time</label><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Delivery</h3><input value="Pakistan" readonly><input id="cName" placeholder="First name *" oninput="saveInfo()"><input id="cName2" placeholder="Last name"><input id="cCity" placeholder="City *" oninput="saveInfo()"><input id="cArea" placeholder="Area *" oninput="saveInfo()"><textarea id="cAddress" placeholder="Complete Address *" oninput="saveInfo()"></textarea><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Shipping method</h3><div class="ship-box active" id="shipStandard" onclick="selectShip(249,this)"><span><b>Standard</b><br><small style="color:#888">3-5 working days</small></span><b>Rs 249.00</b></div><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Payment</h3><p style="font-size:12px;color:#888;margin-bottom:8px">All transactions are secure and encrypted.</p><div class="pay active" onclick="selectPay(this,'Cash on Delivery')"><span><b>Cash on Delivery (COD)</b><div style="font-size:12px;color:#666">Pay on delivery</div></span><span class="tick">✓</span></div><h3 style="font-family:'Playfair Display',serif;font-size:20px;margin:18px 0 8px">Billing address</h3><div class="pay active" onclick="selectBilling('same',this)"><span>Same as shipping address</span><span class="tick">✓</span></div><div class="pay" onclick="selectBilling('different',this)"><span>Use a different billing address</span><span class="tick"></span></div><div id="billingExtra"><input placeholder="Billing Full Name"><input placeholder="Billing Address"><input placeholder="Billing City"></div><div style="display:flex;gap:8px;margin-top:12px"><input id="discountCode" placeholder="Add discount - Try BOGANZA10" style="margin:0"><button onclick="applyDiscount()" style="padding:12px 16px;border:1px solid #ddd;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">Apply</button></div><p id="discountMsg" style="font-size:13px;color:green;margin-top:6px"></p><div style="display:flex;align-items:center;gap:10px;margin:18px 0;padding:14px;background:#f8f8f8;border-radius:12px"><img id="totalImg" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200" style="width:44px;height:44px;object-fit:cover;border-radius:8px"><div style="flex:1"><b>Total</b><br><small id="totalItems" style="color:#888">0 items</small></div><b id="checkoutFinalTotal">PKR Rs 0.00</b></div><button class="complete-btn" onclick="placeOrder()">Complete order →</button><button class="waBtn" onclick="orderWhatsApp()">Order on WhatsApp 📱</button><button onclick="closeCheckout()" style="width:100%;margin-top:10px;padding:12px;border:none;background:#eee;border-radius:12px;cursor:pointer">← Back to Shop</button></div>
 <div id="successPage" style="text-align:center;padding:40px 16px"><h1 style="font-size:50px">🎉</h1><h2>Thank You! Order Placed</h2><p id="orderInfo" style="margin:15px;line-height:1.8"></p><button class="bigBtn" onclick="location.reload()">Continue Shopping</button></div>
 <button class="waFloat" onclick="window.open('https://wa.me/923350854912?text=Hello BOGANZA!','_blank')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+
 <script>
 let products=[
 {name:"The Everyday Tote",cat:"Tote",price:3499,old:4999,desc:"Spacious daily tote with premium leather finish. Fits laptop, wallet & makeup. Perfect for office & university. Soft interior, strong handles, premium zip.",colors:["Black","Brown","Beige","Maroon"],imgs:["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800","https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800","https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=800","https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800","https://images.unsplash.com/photo-1591561954557-26941169b49e?w=800"]},
@@ -462,7 +301,6 @@ const DEFAULT_PRODUCTS=JSON.parse(JSON.stringify(products));
 try{let sp=JSON.parse(localStorage.getItem('boganza_products')||"null"); if(sp && sp.length>0){products=sp;}}catch(e){}
 let curCat='All', cart=[], payment='Cash on Delivery', total=0, currentProduct=0, detailQty=1, selectedColor='Black', currentImgIdx=0, shipCost=249, discount=0;
 const SHOP_WHATSAPP='923350854912';
-/* ===== ADMIN DEFAULT LOGIN (you can change it later in Admin > Settings) ===== */
 const DEFAULT_ADMIN_EMAIL='admin@boganza.pk';
 const DEFAULT_ADMIN_PASS='boganza123';
 function openMenu(){document.getElementById('menuDrawer').classList.add('open');document.getElementById('menuOverlay').classList.add('show')}
@@ -513,276 +351,68 @@ function placeOrder(){let n=document.getElementById('cName').value,ph=document.g
 function orderWhatsApp(){let n=document.getElementById('cName')?.value||'';let ph=document.getElementById('cPhone')?.value||'';let ct=document.getElementById('cCity')?.value||'';let ad=document.getElementById('cAddress')?.value||'';let msg=`Hello BOGANZA! I want to order:%0A`+cart.map(c=>`${products[c.i].name} x ${c.qty} - Rs. ${products[c.i].price*c.qty}`).join('%0A')+`%0AShipping: Rs. ${shipCost}%0ADiscount: Rs. ${discount}%0ATotal: Rs. ${total+shipCost-discount}%0AName: ${n}%0APhone: ${ph}%0ACity: ${ct}%0AAddress: ${ad}`;window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${msg}`,'_blank')}
 function orderWhatsAppSingle(){let p=products[currentProduct];let msg=`Hello BOGANZA! I want to order:%0A${p.name} - Color: ${selectedColor} - Qty: ${detailQty} - Rs. ${p.price*detailQty}`;window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${msg}`,'_blank')}
 
-/* =====================================================
-   ADMIN PANEL (new)
-   ===================================================== */
+/* ADMIN */
 const ADMIN_TABS=['dashboard','add','products','orders','settings'];
 const ORDER_STATUSES=['New','Confirmed','Shipped','Delivered','Cancelled'];
-let pendingPhoto=null, editIdx=-1, currentAdminTab='dashboard';
-
+let pendingPhotos=[], pendingPhoto=null, editIdx=-1, currentAdminTab='dashboard';
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function getCreds(){
-  try{let c=JSON.parse(localStorage.getItem('boganza_admin_cred')||'null');if(c&&c.email&&c.pass)return c}catch(e){}
-  return {email:DEFAULT_ADMIN_EMAIL,pass:DEFAULT_ADMIN_PASS};
-}
+function getCreds(){ try{let c=JSON.parse(localStorage.getItem('boganza_admin_cred')||'null');if(c&&c.email&&c.pass)return c}catch(e){} return {email:DEFAULT_ADMIN_EMAIL,pass:DEFAULT_ADMIN_PASS}; }
 function isAdminLoggedIn(){try{return sessionStorage.getItem('boganza_admin')==='1'}catch(e){return false}}
 function getOrders(){try{let o=JSON.parse(localStorage.getItem('boganza_orders')||'[]');return Array.isArray(o)?o:[]}catch(e){return []}}
 function saveOrders(list){try{localStorage.setItem('boganza_orders',JSON.stringify(list));return true}catch(e){return false}}
 function saveProducts(){try{localStorage.setItem('boganza_products',JSON.stringify(products));return true}catch(e){return false}}
+function openAdmin(){ hideSearch(); ['mainPage','productPage','cartPage','successPage','trackPage','policyPage','blogsPage'].forEach(id=>document.getElementById(id).style.display='none'); closeCheckout(); document.getElementById('adminPage').style.display='block'; hideFooter(); renderAdminState(); window.scrollTo(0,0); }
+function renderAdminState(){ let on=isAdminLoggedIn(); document.getElementById('adminLoginBox').style.display=on?'none':'block'; document.getElementById('adminDash').style.display=on?'block':'none'; document.getElementById('adminLoginMsg').innerText=''; if(on)adminTab(currentAdminTab||'dashboard'); }
+function doAdminLogin(){ let email=document.getElementById('adminEmail').value.trim().toLowerCase(); let pass=document.getElementById('adminPass').value; let c=getCreds(); if(!email||!pass){document.getElementById('adminLoginMsg').innerText='Please enter your email and password.';return} if(email===String(c.email).toLowerCase()&&pass===c.pass){ try{sessionStorage.setItem('boganza_admin','1')}catch(e){} document.getElementById('adminPass').value=''; currentAdminTab='dashboard'; renderAdminState(); window.scrollTo(0,0); }else{ document.getElementById('adminLoginMsg').innerText='Wrong email or password. Please try again.'; } }
+function doAdminLogout(){ try{sessionStorage.removeItem('boganza_admin')}catch(e){} resetProductForm(); currentAdminTab='dashboard'; renderAdminState(); }
+function adminTab(name){ if(name!=='add')resetProductForm(); currentAdminTab=name; ADMIN_TABS.forEach(function(t){document.getElementById('sec-'+t).style.display=(t===name)?'block':'none'}); document.querySelectorAll('#adminTabs button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===name)}); if(name==='dashboard')renderDashboard(); if(name==='products')renderProducts(); if(name==='orders')renderOrders(); if(name==='settings')fillSettings(); let act=document.querySelector('#adminTabs button.active'); if(act&&act.scrollIntoView)act.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
+function orderCard(o,full){ let st=o.status||'New'; let h='<div class="ord"><div class="ord-top"><b>'+esc(o.id)+'</b><span class="pill">'+esc(st)+'</span></div><div class="ord-date">'+esc(o.date)+'</div>'; h+='<div class="ord-lines"><b>'+esc(o.name)+'</b> • '+esc(o.phone)+'<br>'+esc(o.city)+(full?' • '+esc(o.address):'')+'<br>'+esc(o.items)+'</div>'; h+='<div class="ord-foot"><b>Rs. '+esc(o.total)+'</b>'; if(full){ h+='<select class="status-sel" onchange="setOrderStatus(\''+esc(o.id)+'\',this.value)">'+ORDER_STATUSES.map(function(s){return '<option value="'+s+'"'+(s===st?' selected':'')+'>'+s+'</option>'}).join('')+'</select>'; h+='<button class="danger" onclick="deleteOrder(\''+esc(o.id)+'\')">Delete</button>'; } h+='</div></div>'; return h; }
+function renderDashboard(){ let orders=getOrders(); let newCount=orders.filter(function(o){return (o.status||'New')==='New'}).length; let revenue=orders.filter(function(o){return o.status!=='Cancelled'}).reduce(function(a,o){return a+(Number(o.total)||0)},0); document.getElementById('statGrid').innerHTML= '<div class="stat"><small>Products</small><b>'+products.length+'</b></div>'+ '<div class="stat"><small>Total Orders</small><b>'+orders.length+'</b></div>'+ '<div class="stat"><small>New Orders</small><b>'+newCount+'</b></div>'+ '<div class="stat gold"><small>Revenue</small><b>Rs. '+revenue.toLocaleString()+'</b></div>'; let recent=orders.slice(-5).reverse(); document.getElementById('recentOrders').innerHTML=recent.length?recent.map(function(o){return orderCard(o,false)}).join(''):'<p class="empty-note">No orders yet.</p>'; }
 
-/* ---- open / login / logout ---- */
-function openAdmin(){
-  hideSearch();
-  ['mainPage','productPage','cartPage','successPage','trackPage','policyPage','blogsPage'].forEach(id=>document.getElementById(id).style.display='none');
-  closeCheckout();
-  document.getElementById('adminPage').style.display='block';
-  hideFooter();
-  renderAdminState();
-  window.scrollTo(0,0);
-}
-function renderAdminState(){
-  let on=isAdminLoggedIn();
-  document.getElementById('adminLoginBox').style.display=on?'none':'block';
-  document.getElementById('adminDash').style.display=on?'block':'none';
-  document.getElementById('adminLoginMsg').innerText='';
-  if(on)adminTab(currentAdminTab||'dashboard');
-}
-function doAdminLogin(){
-  let email=document.getElementById('adminEmail').value.trim().toLowerCase();
-  let pass=document.getElementById('adminPass').value;
-  let c=getCreds();
-  if(!email||!pass){document.getElementById('adminLoginMsg').innerText='Please enter your email and password.';return}
-  if(email===String(c.email).toLowerCase()&&pass===c.pass){
-    try{sessionStorage.setItem('boganza_admin','1')}catch(e){}
-    document.getElementById('adminPass').value='';
-    currentAdminTab='dashboard';
-    renderAdminState();
-    window.scrollTo(0,0);
-  }else{
-    document.getElementById('adminLoginMsg').innerText='Wrong email or password. Please try again.';
-  }
-}
-function doAdminLogout(){
-  try{sessionStorage.removeItem('boganza_admin')}catch(e){}
-  resetProductForm();
-  currentAdminTab='dashboard';
-  renderAdminState();
-}
-
-/* ---- tabs ---- */
-function adminTab(name){
-  if(name!=='add')resetProductForm();
-  currentAdminTab=name;
-  ADMIN_TABS.forEach(function(t){document.getElementById('sec-'+t).style.display=(t===name)?'block':'none'});
-  document.querySelectorAll('#adminTabs button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===name)});
-  if(name==='dashboard')renderDashboard();
-  if(name==='products')renderProducts();
-  if(name==='orders')renderOrders();
-  if(name==='settings')fillSettings();
-  let act=document.querySelector('#adminTabs button.active');
-  if(act&&act.scrollIntoView)act.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
-}
-
-/* ---- dashboard ---- */
-function orderCard(o,full){
-  let st=o.status||'New';
-  let h='<div class="ord"><div class="ord-top"><b>'+esc(o.id)+'</b><span class="pill">'+esc(st)+'</span></div><div class="ord-date">'+esc(o.date)+'</div>';
-  h+='<div class="ord-lines"><b>'+esc(o.name)+'</b> • '+esc(o.phone)+'<br>'+esc(o.city)+(full?' • '+esc(o.address):'')+'<br>'+esc(o.items)+'</div>';
-  h+='<div class="ord-foot"><b>Rs. '+esc(o.total)+'</b>';
-  if(full){
-    h+='<select class="status-sel" onchange="setOrderStatus(\''+esc(o.id)+'\',this.value)">'+ORDER_STATUSES.map(function(s){return '<option value="'+s+'"'+(s===st?' selected':'')+'>'+s+'</option>'}).join('')+'</select>';
-    h+='<button class="danger" onclick="deleteOrder(\''+esc(o.id)+'\')">Delete</button>';
-  }
-  h+='</div></div>';
-  return h;
-}
-function renderDashboard(){
-  let orders=getOrders();
-  let newCount=orders.filter(function(o){return (o.status||'New')==='New'}).length;
-  let revenue=orders.filter(function(o){return o.status!=='Cancelled'}).reduce(function(a,o){return a+(Number(o.total)||0)},0);
-  document.getElementById('statGrid').innerHTML=
-    '<div class="stat"><small>Products</small><b>'+products.length+'</b></div>'+
-    '<div class="stat"><small>Total Orders</small><b>'+orders.length+'</b></div>'+
-    '<div class="stat"><small>New Orders</small><b>'+newCount+'</b></div>'+
-    '<div class="stat gold"><small>Revenue</small><b>Rs. '+revenue.toLocaleString()+'</b></div>';
-  let recent=orders.slice(-5).reverse();
-  document.getElementById('recentOrders').innerHTML=recent.length?recent.map(function(o){return orderCard(o,false)}).join(''):'<p class="empty-note">No orders yet.</p>';
-}
-
-/* ---- photo upload + preview ---- */
-function chooseProductPhoto(){
-  /* opens the device gallery / file manager directly */
-  document.getElementById('adminPhotoInput').click();
-}
-function compressImage(file,cb){
-  let reader=new FileReader();
-  reader.onload=function(e){
-    let img=new Image();
-    img.onload=function(){
-      let max=900,w=img.width,h=img.height;
-      if(w>max||h>max){let s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s)}
-      let c=document.createElement('canvas');c.width=w;c.height=h;
-      let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
-      cb(c.toDataURL('image/jpeg',0.82));
-    };
-    img.onerror=function(){cb(null)};
-    img.src=e.target.result;
-  };
-  reader.onerror=function(){cb(null)};
-  reader.readAsDataURL(file);
-}
-function onPhotoSelected(e){
-  let input=e.target,file=input.files&&input.files[0];
-  if(!file)return;
-  let msg=document.getElementById('adminSaveMsg');msg.className='admin-msg';msg.innerText='';
-  if(!file.type||file.type.indexOf('image/')!==0){msg.innerText='Please select an image file (JPG, PNG, WEBP).';input.value='';return}
-  compressImage(file,function(data){
-    if(!data){msg.innerText='Could not read this image. Please try another photo.';return}
-    pendingPhoto=data;
-    document.getElementById('photoPreview').src=data;
-    document.getElementById('photoPreviewWrap').style.display='block';
-  });
-  input.value='';
-}
-function removeProductPhoto(){
-  pendingPhoto=null;
-  document.getElementById('photoPreview').removeAttribute('src');
-  document.getElementById('photoPreviewWrap').style.display='none';
-  document.getElementById('adminPhotoInput').value='';
-}
-
-/* ---- add / edit product ---- */
-function resetProductForm(){
-  editIdx=-1;
-  removeProductPhoto();
-  ['apName','apPrice','apOld','apDesc','apColors'].forEach(function(id){document.getElementById(id).value=''});
-  document.getElementById('apCat').selectedIndex=0;
-  document.getElementById('formTitle').innerText='Add Product';
-  document.getElementById('formSub').innerText='Fill in the details and upload a photo. The product appears in New Arrivals right away.';
-  document.getElementById('saveBtn').innerText='Save Product';
-  document.getElementById('cancelEditBtn').style.display='none';
-  let m=document.getElementById('adminSaveMsg');m.className='admin-msg';m.innerText='';
-}
-function saveProduct(){
-  let msg=document.getElementById('adminSaveMsg');msg.className='admin-msg';msg.innerText='';
-  let name=document.getElementById('apName').value.trim();
-  let cat=document.getElementById('apCat').value;
-  let price=parseInt(document.getElementById('apPrice').value,10);
-  let oldRaw=parseInt(document.getElementById('apOld').value,10);
-  let desc=document.getElementById('apDesc').value.trim();
-  let colors=document.getElementById('apColors').value.split(',').map(function(s){return s.trim()}).filter(Boolean);
-  if(!pendingPhoto){msg.innerText='Please upload a product photo first.';return}
-  if(!name){msg.innerText='Please enter the product name.';return}
-  if(!price||price<1){msg.innerText='Please enter a valid price.';return}
-  if(!desc){msg.innerText='Please enter a description.';return}
-  let editing=(editIdx>=0&&products[editIdx])?products[editIdx]:null;
-  let old=(oldRaw&&oldRaw>price)?oldRaw:((editing&&editing.old>price)?editing.old:Math.round(price*1.3));
-  if(!colors.length)colors=editing?editing.colors:['Black'];
-  if(editing){
-    let backup=JSON.stringify(editing),idx=editIdx;
-    editing.name=name;editing.cat=cat;editing.price=price;editing.old=old;editing.desc=desc;editing.colors=colors;
-    if(pendingPhoto!==editing.imgs[0])editing.imgs=[pendingPhoto].concat(editing.imgs.slice(1));
-    if(!saveProducts()){products[idx]=JSON.parse(backup);msg.innerText='Storage is full. Could not save. Try a smaller photo.';return}
-    render();updateCart();
-    resetProductForm();
-    adminTab('products');
-    let pm=document.getElementById('prodMsg');pm.className='admin-msg ok';pm.innerText='✅ Product updated.';
-  }else{
-    products.push({name:name,cat:cat,price:price,old:old,desc:desc,colors:colors,imgs:[pendingPhoto]});
-    if(!saveProducts()){products.pop();msg.innerText='Storage is full. Could not save. Try a smaller photo.';return}
-    render();
-    resetProductForm();
-    msg.className='admin-msg ok';
-    msg.innerText='✅ Product saved! It is now live in New Arrivals.';
-  }
-}
-function editProduct(i){
-  let p=products[i];if(!p)return;
-  adminTab('add');
-  editIdx=i;
-  pendingPhoto=p.imgs[0];
-  document.getElementById('photoPreview').src=p.imgs[0];
-  document.getElementById('photoPreviewWrap').style.display='block';
-  document.getElementById('apName').value=p.name;
-  document.getElementById('apCat').value=p.cat;
-  document.getElementById('apPrice').value=p.price;
-  document.getElementById('apOld').value=p.old;
-  document.getElementById('apColors').value=(p.colors||[]).join(', ');
-  document.getElementById('apDesc').value=p.desc;
-  document.getElementById('formTitle').innerText='Edit Product';
-  document.getElementById('formSub').innerText='Update the details below, then tap Update Product.';
-  document.getElementById('saveBtn').innerText='Update Product';
-  document.getElementById('cancelEditBtn').style.display='block';
-  window.scrollTo(0,0);
-}
-
-/* ---- all products ---- */
-function renderProducts(){
-  document.getElementById('prodMsg').innerText='';
-  let box=document.getElementById('adminProductList');
-  if(!products.length){box.innerHTML='<p class="empty-note">No products yet.</p>';return}
-  box.innerHTML=products.map(function(p,i){
-    return '<div class="ap-item"><img src="'+esc(p.imgs[0])+'" alt=""><div class="ap-info"><b>'+esc(p.name)+'</b><span>'+esc(p.cat)+' • Rs. '+esc(p.price)+'</span></div><div class="ap-btns"><button onclick="editProduct('+i+')">Edit</button><button class="danger" onclick="deleteProduct('+i+')">Delete</button></div></div>';
+/* ---- NEW MULTI PHOTO LOGIC ---- */
+function chooseProductPhoto(){ document.getElementById('adminPhotoInput').click(); }
+function compressImage(file,cb){ let reader=new FileReader(); reader.onload=function(e){ let img=new Image(); img.onload=function(){ let max=900,w=img.width,h=img.height; if(w>max||h>max){let s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s)} let c=document.createElement('canvas');c.width=w;c.height=h; let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.82)); }; img.onerror=function(){cb(null)}; img.src=e.target.result; }; reader.onerror=function(){cb(null)}; reader.readAsDataURL(file); }
+function renderMultiPreview(){
+  let wrap=document.getElementById('photoPreviewWrap');
+  let grid=document.getElementById('multiGrid');
+  document.getElementById('photoCountLabel').innerText=pendingPhotos.length+' / 5 photos selected';
+  if(!pendingPhotos.length){wrap.style.display='none';grid.innerHTML='';return}
+  wrap.style.display='block';
+  grid.innerHTML=pendingPhotos.map(function(src,i){
+    return '<div class="multi-item '+(i===0?'main':'')+'"><img src="'+src+'">'+(i===0?'<span class="m-tag">MAIN</span>':'')+'<button class="m-del" onclick="removePhotoAt('+i+')">✕</button><button class="m-make '+(i===0?'done':'')+'" onclick="makeMainPhoto('+i+')">'+(i===0?'✓ Main Photo':'Make Main')+'</button></div>';
   }).join('');
 }
-function deleteProduct(i){
-  if(products.length<=1){alert('You need to keep at least one product.');return}
-  if(!confirm('Delete "'+products[i].name+'"? This cannot be undone.'))return;
-  let removed=products.splice(i,1);
-  cart=cart.filter(function(c){return c.i!==i}).map(function(c){return {i:c.i>i?c.i-1:c.i,qty:c.qty,color:c.color}});
-  if(!saveProducts()){products.splice(i,0,removed[0]);alert('Could not save changes.');return}
-  render();updateCart();renderProducts();
-  let pm=document.getElementById('prodMsg');pm.className='admin-msg ok';pm.innerText='✅ Product deleted.';
+function onPhotosSelected(e){
+  let files=Array.from(e.target.files||[]);
+  let msg=document.getElementById('adminSaveMsg');msg.className='admin-msg';msg.innerText='';
+  if(!files.length) return;
+  let remain=5-pendingPhotos.length;
+  if(files.length>remain){msg.innerText='Max 5 photos. Sirf pehli '+remain+' add hongi.'; files=files.slice(0,remain);}
+  let done=0;
+  files.forEach(function(file){
+    if(!file.type||file.type.indexOf('image/')!==0){done++;return}
+    compressImage(file,function(data){ done++; if(data) pendingPhotos.push(data); if(done===files.length) renderMultiPreview(); });
+  });
+  e.target.value='';
 }
+function removePhotoAt(i){ pendingPhotos.splice(i,1); renderMultiPreview(); }
+function makeMainPhoto(i){ if(i<=0) return; let v=pendingPhotos.splice(i,1)[0]; pendingPhotos.unshift(v); renderMultiPreview(); }
+function removeAllPhotos(){ pendingPhotos=[]; renderMultiPreview(); }
+function removeProductPhoto(){ removeAllPhotos(); }
+// old single function kept for safety
+function onPhotoSelected(e){ onPhotosSelected(e); }
 
-/* ---- orders ---- */
-function renderOrders(){
-  let orders=getOrders().slice().reverse();
-  document.getElementById('adminOrderList').innerHTML=orders.length?orders.map(function(o){return orderCard(o,true)}).join(''):'<p class="empty-note">No orders yet. New orders will appear here.</p>';
-}
-function setOrderStatus(id,val){
-  let list=getOrders();
-  let o=list.find(function(x){return x.id===id});
-  if(!o)return;
-  o.status=val;
-  saveOrders(list);
-  renderOrders();
-}
-function deleteOrder(id){
-  if(!confirm('Delete order '+id+'?'))return;
-  saveOrders(getOrders().filter(function(x){return x.id!==id}));
-  renderOrders();
-}
-
-/* ---- settings ---- */
-function fillSettings(){
-  document.getElementById('setCurPass').value='';
-  document.getElementById('setNewPass').value='';
-  document.getElementById('setEmail').value=getCreds().email;
-  let m=document.getElementById('setMsg');m.className='admin-msg';m.innerText='';
-}
-function saveSettings(){
-  let m=document.getElementById('setMsg');m.className='admin-msg';m.innerText='';
-  let c=getCreds();
-  let cur=document.getElementById('setCurPass').value;
-  let email=document.getElementById('setEmail').value.trim();
-  let np=document.getElementById('setNewPass').value;
-  if(cur!==c.pass){m.innerText='Current password is incorrect.';return}
-  if(!email||email.indexOf('@')<1){m.innerText='Please enter a valid email.';return}
-  if(np&&np.length<6){m.innerText='New password must be at least 6 characters.';return}
-  try{localStorage.setItem('boganza_admin_cred',JSON.stringify({email:email,pass:np||c.pass}))}catch(e){m.innerText='Could not save settings.';return}
-  document.getElementById('setCurPass').value='';
-  document.getElementById('setNewPass').value='';
-  m.className='admin-msg ok';
-  m.innerText='✅ Settings saved.';
-}
-function resetProductsToDefault(){
-  if(!confirm('Reset all products to the original list? Products you added or edited will be removed.'))return;
-  products=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-  try{localStorage.removeItem('boganza_products')}catch(e){}
-  cart=[];updateCart();render();
-  let m=document.getElementById('setMsg');m.className='admin-msg ok';m.innerText='✅ Products reset to default.';
-}
+function resetProductForm(){ editIdx=-1; pendingPhotos=[]; pendingPhoto=null; renderMultiPreview(); ['apName','apPrice','apOld','apDesc','apColors'].forEach(function(id){document.getElementById(id).value=''}); document.getElementById('apCat').selectedIndex=0; document.getElementById('formTitle').innerText='Add Product'; document.getElementById('formSub').innerText='Fill in the details and upload photos. First photo = Main photo.'; document.getElementById('saveBtn').innerText='Save Product'; document.getElementById('cancelEditBtn').style.display='none'; let m=document.getElementById('adminSaveMsg');m.className='admin-msg';m.innerText=''; }
+function saveProduct(){ let msg=document.getElementById('adminSaveMsg');msg.className='admin-msg';msg.innerText=''; let name=document.getElementById('apName').value.trim(); let cat=document.getElementById('apCat').value; let price=parseInt(document.getElementById('apPrice').value,10); let oldRaw=parseInt(document.getElementById('apOld').value,10); let desc=document.getElementById('apDesc').value.trim(); let colors=document.getElementById('apColors').value.split(',').map(function(s){return s.trim()}).filter(Boolean); if(!pendingPhotos.length){msg.innerText='Please upload at least 1 product photo.';return} if(!name){msg.innerText='Please enter the product name.';return} if(!price||price<1){msg.innerText='Please enter a valid price.';return} if(!desc){msg.innerText='Please enter a description.';return} let editing=(editIdx>=0&&products[editIdx])?products[editIdx]:null; let old=(oldRaw&&oldRaw>price)?oldRaw:((editing&&editing.old>price)?editing.old:Math.round(price*1.3)); if(!colors.length)colors=editing?editing.colors:['Black']; if(editing){ let backup=JSON.stringify(editing),idx=editIdx; editing.name=name;editing.cat=cat;editing.price=price;editing.old=old;editing.desc=desc;editing.colors=colors; editing.imgs=[...pendingPhotos]; if(!saveProducts()){products[idx]=JSON.parse(backup);msg.innerText='Storage is full. Could not save. Try smaller photos.';return} render();updateCart(); resetProductForm(); adminTab('products'); let pm=document.getElementById('prodMsg');pm.className='admin-msg ok';pm.innerText='✅ Product updated.'; }else{ products.push({name:name,cat:cat,price:price,old:old,desc:desc,colors:colors,imgs:[...pendingPhotos]}); if(!saveProducts()){products.pop();msg.innerText='Storage is full. Could not save. Try smaller photos.';return} render(); resetProductForm(); msg.className='admin-msg ok'; msg.innerText='✅ Product saved! It is now live in New Arrivals.'; } }
+function editProduct(i){ let p=products[i];if(!p)return; adminTab('add'); editIdx=i; pendingPhotos=[...(p.imgs||[p.imgs[0]])]; pendingPhoto=pendingPhotos[0]; renderMultiPreview(); document.getElementById('apName').value=p.name; document.getElementById('apCat').value=p.cat; document.getElementById('apPrice').value=p.price; document.getElementById('apOld').value=p.old; document.getElementById('apColors').value=(p.colors||[]).join(', '); document.getElementById('apDesc').value=p.desc; document.getElementById('formTitle').innerText='Edit Product'; document.getElementById('formSub').innerText='Update the details below, then tap Update Product.'; document.getElementById('saveBtn').innerText='Update Product'; document.getElementById('cancelEditBtn').style.display='block'; window.scrollTo(0,0); }
+function renderProducts(){ document.getElementById('prodMsg').innerText=''; let box=document.getElementById('adminProductList'); if(!products.length){box.innerHTML='<p class="empty-note">No products yet.</p>';return} box.innerHTML=products.map(function(p,i){ return '<div class="ap-item"><img src="'+esc(p.imgs[0])+'" alt=""><div class="ap-info"><b>'+esc(p.name)+'</b><span>'+esc(p.cat)+' • Rs. '+esc(p.price)+' • '+ (p.imgs?p.imgs.length:1) +' photos</span></div><div class="ap-btns"><button onclick="editProduct('+i+')">Edit</button><button class="danger" onclick="deleteProduct('+i+')">Delete</button></div></div>'; }).join(''); }
+function deleteProduct(i){ if(products.length<=1){alert('You need to keep at least one product.');return} if(!confirm('Delete "'+products[i].name+'"? This cannot be undone.'))return; let removed=products.splice(i,1); cart=cart.filter(function(c){return c.i!==i}).map(function(c){return {i:c.i>i?c.i-1:c.i,qty:c.qty,color:c.color}}); if(!saveProducts()){products.splice(i,0,removed[0]);alert('Could not save changes.');return} render();updateCart();renderProducts(); let pm=document.getElementById('prodMsg');pm.className='admin-msg ok';pm.innerText='✅ Product deleted.'; }
+function renderOrders(){ let orders=getOrders().slice().reverse(); document.getElementById('adminOrderList').innerHTML=orders.length?orders.map(function(o){return orderCard(o,true)}).join(''):'<p class="empty-note">No orders yet. New orders will appear here.</p>'; }
+function setOrderStatus(id,val){ let list=getOrders(); let o=list.find(function(x){return x.id===id}); if(!o)return; o.status=val; saveOrders(list); renderOrders(); }
+function deleteOrder(id){ if(!confirm('Delete order '+id+'?'))return; saveOrders(getOrders().filter(function(x){return x.id!==id})); renderOrders(); }
+function fillSettings(){ document.getElementById('setCurPass').value=''; document.getElementById('setNewPass').value=''; document.getElementById('setEmail').value=getCreds().email; let m=document.getElementById('setMsg');m.className='admin-msg';m.innerText=''; }
+function saveSettings(){ let m=document.getElementById('setMsg');m.className='admin-msg';m.innerText=''; let c=getCreds(); let cur=document.getElementById('setCurPass').value; let email=document.getElementById('setEmail').value.trim(); let np=document.getElementById('setNewPass').value; if(cur!==c.pass){m.innerText='Current password is incorrect.';return} if(!email||email.indexOf('@')<1){m.innerText='Please enter a valid email.';return} if(np&&np.length<6){m.innerText='New password must be at least 6 characters.';return} try{localStorage.setItem('boganza_admin_cred',JSON.stringify({email:email,pass:np||c.pass}))}catch(e){m.innerText='Could not save settings.';return} document.getElementById('setCurPass').value=''; document.getElementById('setNewPass').value=''; m.className='admin-msg ok'; m.innerText='✅ Settings saved.'; }
+function resetProductsToDefault(){ if(!confirm('Reset all products to the original list? Products you added or edited will be removed.'))return; products=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); try{localStorage.removeItem('boganza_products')}catch(e){} cart=[];updateCart();render(); let m=document.getElementById('setMsg');m.className='admin-msg ok';m.innerText='✅ Products reset to default.'; }
 render();
 </script>
 </body>
